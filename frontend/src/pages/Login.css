@@ -1,0 +1,63 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 2.1rem;
+  position: relative;
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(32, 82, 140, 0.34);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.login-logo {
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 0.65rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #5f7fa0;
+}
+
+.input-group input {
+  padding-left: 2.5rem;
+}

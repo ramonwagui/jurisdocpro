@@ -1,0 +1,20 @@
+.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.45rem;
+}
+
+.empty-state p {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 900px) {
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Cargo {
+  ADVOGADO
+  SECRETARIO
+  SUPERVISOR
+  ADMIN
+}
+
+enum TipoParte {
+  REU
+  AUTOR
+  TERCEIRO
+}
+
+enum StatusProcesso {
+  ATIVO
+  ARQUIVADO
+  SUSPENSO
+}
+
+enum StatusPrazo {
+  PENDENTE
+  CUMPRIDO
+  DESCUMPRIDO
+}
+
+enum StatusAudiencia {
+  AGENDADA
+  REALIZADA
+  ADIADA
+}
+
+enum ArchiveIndexStatus {
+  PENDING_INDEX
+  INDEXED
+  FAILED
+}
+
+model User {
+  id         String   @id @default(uuid())
+  nome       String
+  email      String   @unique
+  senhaHash  String   @map("senha_hash")
+  cargo      Cargo
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  processes    Process[]    @relation("ProcessAssignedTo")
+  createdProcesses Process[] @relation("ProcessCreatedBy")
+  movements    Movement[]
+  deadlines    Deadline[]
+  documents    Document[]
+  archiveFiles ArchiveFile[]
+
+  @@map("users")
+}
+
+model Client {
+  id        String   @id @default(uuid())
+  nome      String
+  cpfCnpj   String?  @unique @map("cpf_cnpj")
+  email     String?
+  telefone  String?
+  endereco  String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  processes Process[]
+
+  @@map("clients")
+}
+
+model Part {
+  id        String    @id @default(uuid())
+  nome      String
+  cpfCnpj   String?   @map("cpf_cnpj")
+  tipo      TipoParte
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@map("parts")
+}
+
+model Process {
+  id          String         @id @default(uuid())
+  numeroCnj   String         @unique @map("numero_cnj")
+  vara        String?
+  comarca     String?
+  estado      String?
+  tipoAcao    String?        @map("tipo_acao")
+  status      StatusProcesso @default(ATIVO)
+  valorCausa  Float?         @map("valor_causa")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  clientId    String?       @map("client_id")
+  client      Client?       @relation(fields: [clientId], references: [id])
+
+  assignedTo  String?       @map("assigned_to")
+  assigned    User?         @relation("ProcessAssignedTo", fields: [assignedTo], references: [id])
+
+  createdBy   String?       @map("created_by")
+  creator     User?         @relation("ProcessCreatedBy", fields: [createdBy], references: [id])
+
+  movements   Movement[]
+  deadlines   Deadline[]
+  hearings    Hearing[]
+  documents   Document[]
+
+  @@map("processes")
+}
+
+model Movement {
+  id          String   @id @default(uuid())
+  data        DateTime
+  descricao   String
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  processId   String   @map("process_id")
+  process     Process  @relation(fields: [processId], references: [id], onDelete: Cascade)
+
+  createdBy   String?  @map("created_by")
+  creator     User?    @relation(fields: [createdBy], references: [id])
+
+  @@map("movements")
+}
+
+model Deadline {
+  id            String       @id @default(uuid())
+  descricao     String
+  dataPrazo     DateTime     @map("data_prazo")
+  status        StatusPrazo  @default(PENDENTE)
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  processId     String       @map("process_id")
+  process       Process      @relation(fields: [processId], references: [id], onDelete: Cascade)
+
+  responsavelId String?      @map("responsavel_id")
+  responsavel   User?        @relation(fields: [responsavelId], references: [id])
+
+  @@map("deadlines")
+}
+
+model Hearing {
+  id            String          @id @default(uuid())
+  tipo          String?
+  dataHora      DateTime        @map("data_hora")
+  local         String?
+  linkVirtual   String?         @map("link_virtual")
+  status        StatusAudiencia @default(AGENDADA)
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+
+  processId     String         @map("process_id")
+  process       Process        @relation(fields: [processId], references: [id], onDelete: Cascade)
+
+  @@map("hearings")
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  nome        String
+  tipo        String?
+  urlArquivo  String   @map("url_arquivo")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  processId   String   @map("process_id")
+  process     Process  @relation(fields: [processId], references: [id], onDelete: Cascade)
+
+  uploadedBy  String?  @map("uploaded_by")
+  uploader    User?    @relation(fields: [uploadedBy], references: [id])
+
+  @@map("documents")
+}
+
+model SystemSetting {
+  id            String   @id
+  uploadLimitMb Int      @default(20) @map("upload_limit_mb")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+model ArchiveFile {
+  id             String             @id @default(uuid())
+  nome           String
+  nomeOriginal   String             @map("nome_original")
+  nomeNormalized String             @map("nome_normalized")
+  extensao       String
+  mimeType       String             @map("mime_type")
+  tamanhoBytes   Int                @map("tamanho_bytes")
+  urlArquivo     String             @map("url_arquivo")
+  indexStatus    ArchiveIndexStatus @default(PENDING_INDEX) @map("index_status")
+  indexError     String?            @map("index_error")
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+
+  uploadedBy     String?            @map("uploaded_by")
+  uploader       User?              @relation(fields: [uploadedBy], references: [id])
+
+  content        ArchiveFileContent?
+
+  @@index([nomeNormalized])
+  @@index([extensao])
+  @@index([indexStatus])
+  @@index([createdAt])
+  @@map("archive_files")
+}
+
+model ArchiveFileContent {
+  archiveFileId       String   @id @map("archive_file_id")
+  plainText           String   @map("plain_text")
+  plainTextNormalized String   @map("plain_text_normalized")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  archiveFile         ArchiveFile @relation(fields: [archiveFileId], references: [id], onDelete: Cascade)
+
+  @@map("archive_file_contents")
+}

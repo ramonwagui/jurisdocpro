@@ -1,0 +1,27 @@
+.admin-settings-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.settings-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.settings-description {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.settings-card .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
