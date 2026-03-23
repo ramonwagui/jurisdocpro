@@ -50,7 +50,7 @@
   display: flex;
   gap: 0.45rem;
   overflow-x: auto;
-  border-bottom: 1px solid #ddccaf;
+  border-bottom: 1px solid #d5e4f3;
 }
 
 .tab {
@@ -83,8 +83,8 @@
 .deadline-item,
 .hearing-item,
 .document-item {
-  border: 1px solid #e0d2bf;
-  background: #fffdf8;
+  border: 1px solid #d8e6f5;
+  background: #f8fcff;
   border-radius: 10px;
   padding: 0.8rem;
 }
@@ -151,9 +151,9 @@
 }
 
 .document-form {
-  border: 1px solid #dfd1bd;
+  border: 1px solid #d5e4f3;
   border-radius: 11px;
-  background: #fcf7ef;
+  background: #f3f9ff;
   padding: 1rem;
   margin-bottom: 0.75rem;
 }

@@ -9,8 +9,8 @@
   --line-strong: #9fb9d8;
   --text-main: #0f3358;
   --text-muted: #5f7896;
-  --accent: #e7a729;
-  --accent-strong: #ad760f;
+  --accent: #1f70b8;
+  --accent-strong: #0b4f8a;
   --ok: #19795c;
   --warn: #ac7a13;
   --danger: #a33a34;
@@ -28,7 +28,7 @@
 body {
   font-family: 'IBM Plex Sans', sans-serif;
   background:
-    radial-gradient(circle at 15% 10%, rgba(231, 167, 41, 0.16), transparent 32%),
+    radial-gradient(circle at 15% 10%, rgba(31, 112, 184, 0.14), transparent 32%),
     radial-gradient(circle at 88% 18%, rgba(7, 47, 95, 0.15), transparent 30%),
     linear-gradient(180deg, #f8fbff 0%, var(--bg-paper) 55%, #e8f1fb 100%);
   color: var(--text-main);
@@ -121,14 +121,14 @@ body .btn-secondary {
 
 body .btn-primary {
   color: #fff;
-  border: 1px solid #b67b0f;
-  background: linear-gradient(140deg, #f0b640 0%, #d89417 100%);
-  box-shadow: 0 8px 20px rgba(215, 148, 23, 0.28);
+  border: 1px solid #0c548f;
+  background: linear-gradient(140deg, #2a7fca 0%, #0f4f94 100%);
+  box-shadow: 0 8px 20px rgba(15, 79, 148, 0.28);
 }
 
 body .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(215, 148, 23, 0.36);
+  box-shadow: 0 12px 24px rgba(15, 79, 148, 0.36);
 }
 
 body .btn-secondary {
@@ -360,7 +360,7 @@ body select:focus,
 body textarea:focus,
 body button:focus-visible,
 body a:focus-visible {
-  outline: 2px solid rgba(231, 167, 41, 0.45);
+  outline: 2px solid rgba(31, 112, 184, 0.45);
   outline-offset: 2px;
 }
 
@@ -420,7 +420,7 @@ body .login-container {
   justify-content: center;
   padding: 1rem;
   background:
-    radial-gradient(circle at 22% 0%, rgba(231, 167, 41, 0.4), transparent 35%),
+    radial-gradient(circle at 22% 0%, rgba(255, 255, 255, 0.18), transparent 35%),
     linear-gradient(145deg, #072d58 0%, #0b3f78 45%, #0f4f94 100%);
 }
 
@@ -437,8 +437,8 @@ body .login-header p {
 
 body .login-btn {
   border-radius: 10px;
-  border: 1px solid #b67b0f;
-  background: linear-gradient(140deg, #f0b640 0%, #d89417 100%);
+  border: 1px solid #0c548f;
+  background: linear-gradient(140deg, #2a7fca 0%, #0f4f94 100%);
   color: #fff;
   padding: 0.8rem;
   font-weight: 700;
