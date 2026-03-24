@@ -21,6 +21,10 @@ interface AssistantAnswer {
   source: 'openai' | 'fallback';
 }
 
+interface AssistantOptions {
+  systemDirectives?: string;
+}
+
 function splitIntoChunks(text: string, maxLength = 1000, overlap = 200) {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (!clean) return [];
@@ -179,7 +183,7 @@ function extractJsonObject(value: string) {
   }
 }
 
-async function generateAnswerWithOpenAI(question: string, matches: ChunkMatch[]) {
+async function generateAnswerWithOpenAI(question: string, matches: ChunkMatch[], options?: AssistantOptions) {
   const env = getEnv();
 
   if (!env.openAiApiKey) {
@@ -198,7 +202,8 @@ async function generateAnswerWithOpenAI(question: string, matches: ChunkMatch[])
     '5) Selecione no maximo 3 trechos mais relevantes para sustentar a resposta.',
     '6) Retorne EXCLUSIVAMENTE JSON valido no formato: {"answer":"...","grounded":true|false,"citation_labels":["C1","C2"]}',
     '7) Nao retorne markdown, nao retorne texto fora do JSON.',
-  ].join('\n');
+    options?.systemDirectives ? `8) Diretriz adicional: ${options.systemDirectives}` : null,
+  ].filter(Boolean).join('\n');
 
   const userPrompt = [
     `PERGUNTA: ${question}`,
@@ -260,7 +265,7 @@ async function generateAnswerWithOpenAI(question: string, matches: ChunkMatch[])
   };
 }
 
-export async function answerQuestionFromDocumentText(documentText: string, question: string) {
+export async function answerQuestionFromDocumentText(documentText: string, question: string, options?: AssistantOptions) {
   const chunks = splitIntoChunks(documentText);
   const queryTerms = getQueryTerms(question);
 
@@ -278,7 +283,7 @@ export async function answerQuestionFromDocumentText(documentText: string, quest
   }
 
   try {
-    const llmAnswer = await generateAnswerWithOpenAI(question, ranked);
+    const llmAnswer = await generateAnswerWithOpenAI(question, ranked, options);
 
     if (llmAnswer) {
       return {

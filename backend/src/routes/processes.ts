@@ -1,9 +1,11 @@
 import { FastifyInstance } from 'fastify';
+import { createHash, randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import prisma from '../prisma';
 import { formatZodError } from '../utils/validation';
 import { getUser } from '../utils/auth';
 import { canManageProcess, sendForbidden } from '../utils/authorization';
+import { getEnv } from '../config/env';
 
 const cnjRegex = /^\d{7}-\d{2}\.\d{4}\.\d{1}\.\d{2}\.\d{4}$/;
 
@@ -26,6 +28,25 @@ const updateProcessSchema = z.object({
   clientId: z.string().uuid().optional(),
   valorCausa: z.number().positive().optional(),
 });
+
+const accessLinkSchema = z.object({
+  expiresInDays: z.coerce.number().int().min(1).max(90).optional(),
+});
+
+const DEFAULT_LINK_EXPIRATION_DAYS = 30;
+
+function hashProcessLinkToken(token: string) {
+  return createHash('sha256').update(token).digest('hex');
+}
+
+function buildPublicProcessUrl(token: string) {
+  const env = getEnv();
+  return `${env.frontendPublicUrl.replace(/\/$/, '')}/consulta/${token}`;
+}
+
+function getCpfCnpjDigits(value?: string | null) {
+  return (value || '').replace(/\D/g, '');
+}
 
 export async function processRoutes(app: FastifyInstance) {
   app.get('/', {
@@ -289,5 +310,217 @@ export async function processRoutes(app: FastifyInstance) {
     });
 
     return { process: updated };
+  });
+
+  app.get('/:id/access-link', {
+    preHandler: [app.authenticate],
+  }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const user = getUser(request);
+
+    const process = await prisma.process.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        createdBy: true,
+        assignedTo: true,
+        client: {
+          select: {
+            cpfCnpj: true,
+          },
+        },
+        accessLink: {
+          select: {
+            id: true,
+            expiresAt: true,
+            revokedAt: true,
+            lastAccessAt: true,
+            createdAt: true,
+            updatedAt: true,
+          },
+        },
+      },
+    });
+
+    if (!process) {
+      return reply.status(404).send({
+        error: 'NOT_FOUND',
+        message: 'Processo não encontrado',
+      });
+    }
+
+    if (!canManageProcess(user, process)) {
+      return sendForbidden(reply);
+    }
+
+    const cpfDigits = getCpfCnpjDigits(process.client?.cpfCnpj);
+    const hasCpfCnpjForValidation = cpfDigits.length >= 4;
+    const isActive = Boolean(
+      process.accessLink &&
+        !process.accessLink.revokedAt &&
+        new Date(process.accessLink.expiresAt).getTime() > Date.now()
+    );
+
+    return {
+      accessLink: process.accessLink
+        ? {
+            ...process.accessLink,
+            isActive,
+          }
+        : null,
+      hasCpfCnpjForValidation,
+      validationHint: hasCpfCnpjForValidation ? cpfDigits.slice(-4) : null,
+    };
+  });
+
+  app.post('/:id/access-link', {
+    preHandler: [app.authenticate],
+  }, async (request, reply) => {
+    try {
+      const { id } = request.params as { id: string };
+      const { expiresInDays = DEFAULT_LINK_EXPIRATION_DAYS } = accessLinkSchema.parse(request.body || {});
+      const user = getUser(request);
+
+      const process = await prisma.process.findUnique({
+        where: { id },
+        select: {
+          id: true,
+          createdBy: true,
+          assignedTo: true,
+          client: {
+            select: {
+              cpfCnpj: true,
+            },
+          },
+        },
+      });
+
+      if (!process) {
+        return reply.status(404).send({
+          error: 'NOT_FOUND',
+          message: 'Processo não encontrado',
+        });
+      }
+
+      if (!canManageProcess(user, process)) {
+        return sendForbidden(reply);
+      }
+
+      const cpfDigits = getCpfCnpjDigits(process.client?.cpfCnpj);
+      if (cpfDigits.length < 4) {
+        return reply.status(400).send({
+          error: 'VALIDATION_ERROR',
+          message: 'Cliente do processo precisa ter CPF/CNPJ com pelo menos 4 dígitos para ativar o link',
+          field: 'client.cpfCnpj',
+        });
+      }
+
+      const publicToken = randomBytes(32).toString('hex');
+      const tokenHash = hashProcessLinkToken(publicToken);
+      const expiresAt = new Date(Date.now() + expiresInDays * 24 * 60 * 60 * 1000);
+
+      const accessLink = await prisma.processAccessLink.upsert({
+        where: {
+          processId: process.id,
+        },
+        create: {
+          processId: process.id,
+          tokenHash,
+          expiresAt,
+          revokedAt: null,
+          lastAccessAt: null,
+          createdBy: user.id,
+        },
+        update: {
+          tokenHash,
+          expiresAt,
+          revokedAt: null,
+          lastAccessAt: null,
+          createdBy: user.id,
+        },
+        select: {
+          id: true,
+          expiresAt: true,
+          revokedAt: true,
+          createdAt: true,
+          updatedAt: true,
+          lastAccessAt: true,
+        },
+      });
+
+      return reply.status(201).send({
+        accessLink: {
+          ...accessLink,
+          isActive: true,
+          url: buildPublicProcessUrl(publicToken),
+        },
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return reply.status(400).send(formatZodError(error));
+      }
+      throw error;
+    }
+  });
+
+  app.delete('/:id/access-link', {
+    preHandler: [app.authenticate],
+  }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const user = getUser(request);
+
+    const process = await prisma.process.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        createdBy: true,
+        assignedTo: true,
+      },
+    });
+
+    if (!process) {
+      return reply.status(404).send({
+        error: 'NOT_FOUND',
+        message: 'Processo não encontrado',
+      });
+    }
+
+    if (!canManageProcess(user, process)) {
+      return sendForbidden(reply);
+    }
+
+    const existing = await prisma.processAccessLink.findUnique({
+      where: { processId: process.id },
+      select: { id: true },
+    });
+
+    if (!existing) {
+      return reply.status(404).send({
+        error: 'NOT_FOUND',
+        message: 'Link de acesso não encontrado para este processo',
+      });
+    }
+
+    const revoked = await prisma.processAccessLink.update({
+      where: { processId: process.id },
+      data: {
+        revokedAt: new Date(),
+      },
+      select: {
+        id: true,
+        expiresAt: true,
+        revokedAt: true,
+        lastAccessAt: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+
+    return {
+      accessLink: {
+        ...revoked,
+        isActive: false,
+      },
+    };
   });
 }

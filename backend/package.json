@@ -9,6 +9,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "start": "node dist/server.js",
+    "db:backup": "node scripts/backup-db.mjs",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",

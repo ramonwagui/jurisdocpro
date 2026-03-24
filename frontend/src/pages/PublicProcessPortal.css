@@ -1,0 +1,129 @@
+.public-process-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.public-process-card {
+  background: linear-gradient(180deg, var(--surface-strong) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+  padding: 1rem;
+}
+
+.public-process-auth-form {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.public-process-auth-form input,
+.public-chat-form textarea {
+  width: 100%;
+  border: 1px solid #cfdff1;
+  border-radius: 10px;
+  background: #f9fcff;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.92rem;
+}
+
+.public-process-grid {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.5rem 1rem;
+}
+
+.public-process-timeline {
+  margin-top: 0.6rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.public-process-timeline li {
+  border-left: 3px solid #b8d6ef;
+  padding-left: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chat-note,
+.public-chat-empty {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+}
+
+.public-chat-box {
+  margin-top: 0.7rem;
+  border: 1px solid #d8e6f5;
+  border-radius: 10px;
+  background: #f8fcff;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.public-chat-message {
+  border-radius: 10px;
+  padding: 0.7rem;
+  border: 1px solid #d8e6f5;
+}
+
+.public-chat-message.user {
+  background: #e8f2fc;
+}
+
+.public-chat-message.assistant {
+  background: #f3f9ff;
+}
+
+.public-chat-citations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+}
+
+.public-chat-insight-card {
+  margin-top: 0.45rem;
+  border: 1px solid #c7dbef;
+  border-radius: 9px;
+  background: #eef6ff;
+  padding: 0.55rem 0.65rem;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.public-chat-insight-card p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.public-chat-form {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+@media (max-width: 860px) {
+  .public-process-page {
+    padding: 1rem 0.75rem;
+  }
+}

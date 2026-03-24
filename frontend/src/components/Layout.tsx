@@ -54,6 +54,8 @@ export function Layout() {
         title: location.pathname.endsWith('/edit') ? 'Editar Processo' : 'Processo',
         subtitle: 'Detalhes, prazos, audiências e documentação processual',
       }
+    : location.pathname.startsWith('/clients/')
+      ? { title: 'Cliente', subtitle: 'Dados cadastrais, processos vinculados e documentação' }
     : location.pathname.startsWith('/users/') && location.pathname.endsWith('/edit')
       ? { title: 'Editar Usuário', subtitle: 'Atualização de perfil e permissões de acesso' }
       : pageMeta[location.pathname] || {

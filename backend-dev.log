@@ -1,0 +1,81 @@
+
+> jurisdocpro-backend@1.0.0 dev
+> tsx watch src/server.ts
+
+{"level":30,"time":1774306417685,"pid":160112,"hostname":"DESKTOP-00KOFMO","msg":"Server listening at http://127.0.0.1:3333"}
+🚀 Server running on http://0.0.0.0:3333
+{"level":30,"time":1774306417693,"pid":160112,"hostname":"DESKTOP-00KOFMO","msg":"Server listening at http://192.168.1.17:3333"}
+{"level":30,"time":1774306454440,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-1","req":{"method":"GET","url":"/health","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":60538},"msg":"incoming request"}
+{"level":30,"time":1774306454458,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-1","res":{"statusCode":200},"responseTime":16.09419995546341,"msg":"request completed"}
+{"level":30,"time":1774306736739,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-2","req":{"method":"OPTIONS","url":"/api/auth/login","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306736761,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-2","res":{"statusCode":204},"responseTime":14.766300022602081,"msg":"request completed"}
+{"level":30,"time":1774306736812,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-3","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306738420,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-3","res":{"statusCode":200},"responseTime":1606.7138000130653,"msg":"request completed"}
+{"level":30,"time":1774306738989,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-4","req":{"method":"OPTIONS","url":"/api/processes?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306738990,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-4","res":{"statusCode":204},"responseTime":0.6114999651908875,"msg":"request completed"}
+{"level":30,"time":1774306738992,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-5","req":{"method":"OPTIONS","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306738995,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-5","res":{"statusCode":204},"responseTime":0.5397999882698059,"msg":"request completed"}
+{"level":30,"time":1774306739012,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-6","req":{"method":"OPTIONS","url":"/api/processes?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306739018,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-6","res":{"statusCode":204},"responseTime":4.896000027656555,"msg":"request completed"}
+{"level":30,"time":1774306739018,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-7","req":{"method":"OPTIONS","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306739023,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-7","res":{"statusCode":204},"responseTime":4.558499991893768,"msg":"request completed"}
+{"level":30,"time":1774306739039,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-8","req":{"method":"GET","url":"/api/processes?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306739082,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-9","req":{"method":"GET","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306739198,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-8","res":{"statusCode":200},"responseTime":157.93569999933243,"msg":"request completed"}
+{"level":30,"time":1774306739214,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-9","res":{"statusCode":200},"responseTime":130.39509999752045,"msg":"request completed"}
+{"level":30,"time":1774306739243,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-a","req":{"method":"GET","url":"/api/processes?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306739256,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-a","res":{"statusCode":200},"responseTime":12.836999952793121,"msg":"request completed"}
+{"level":30,"time":1774306739257,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-b","req":{"method":"GET","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306739263,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-b","res":{"statusCode":200},"responseTime":5.138300001621246,"msg":"request completed"}
+{"level":30,"time":1774306786889,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-c","req":{"method":"OPTIONS","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306786890,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-c","res":{"statusCode":204},"responseTime":0.9994000196456909,"msg":"request completed"}
+{"level":30,"time":1774306786891,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-d","req":{"method":"OPTIONS","url":"/api/users?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306786892,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-d","res":{"statusCode":204},"responseTime":0.8367999792098999,"msg":"request completed"}
+{"level":30,"time":1774306786893,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-e","req":{"method":"OPTIONS","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306786894,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-e","res":{"statusCode":204},"responseTime":0.5776000022888184,"msg":"request completed"}
+{"level":30,"time":1774306786895,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-f","req":{"method":"OPTIONS","url":"/api/users?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306786896,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-f","res":{"statusCode":204},"responseTime":0.28929996490478516,"msg":"request completed"}
+{"level":30,"time":1774306786958,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-g","req":{"method":"GET","url":"/api/users?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306786969,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-h","req":{"method":"GET","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306786976,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-h","res":{"statusCode":200},"responseTime":6.7307000160217285,"msg":"request completed"}
+{"level":30,"time":1774306786979,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-g","res":{"statusCode":200},"responseTime":20.393299996852875,"msg":"request completed"}
+{"level":30,"time":1774306786979,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-i","req":{"method":"GET","url":"/api/clients?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306786982,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-j","req":{"method":"GET","url":"/api/users?limit=1000","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306786985,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-i","res":{"statusCode":200},"responseTime":5.211300015449524,"msg":"request completed"}
+{"level":30,"time":1774306786986,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-j","res":{"statusCode":200},"responseTime":3.558799982070923,"msg":"request completed"}
+{"level":30,"time":1774306790570,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-k","req":{"method":"OPTIONS","url":"/api/archive/files/filters","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306790571,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-k","res":{"statusCode":204},"responseTime":0.6272000074386597,"msg":"request completed"}
+{"level":30,"time":1774306790571,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-l","req":{"method":"OPTIONS","url":"/api/archive/files?limit=20&page=1","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306790572,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-l","res":{"statusCode":204},"responseTime":0.48659998178482056,"msg":"request completed"}
+{"level":30,"time":1774306790573,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-m","req":{"method":"OPTIONS","url":"/api/archive/files/filters","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306790573,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-m","res":{"statusCode":204},"responseTime":0.3708000183105469,"msg":"request completed"}
+{"level":30,"time":1774306790574,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-n","req":{"method":"OPTIONS","url":"/api/archive/files?limit=20&page=1","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306790574,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-n","res":{"statusCode":204},"responseTime":0.3560999631881714,"msg":"request completed"}
+{"level":30,"time":1774306790602,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-o","req":{"method":"GET","url":"/api/archive/files/filters","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306790616,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-p","req":{"method":"GET","url":"/api/archive/files?limit=20&page=1","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":52416},"msg":"incoming request"}
+{"level":30,"time":1774306790677,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-o","res":{"statusCode":200},"responseTime":74.09759998321533,"msg":"request completed"}
+{"level":30,"time":1774306790694,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-p","res":{"statusCode":200},"responseTime":78.04680001735687,"msg":"request completed"}
+{"level":30,"time":1774306790695,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-q","req":{"method":"GET","url":"/api/archive/files/filters","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306790708,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-q","res":{"statusCode":200},"responseTime":12.954699993133545,"msg":"request completed"}
+{"level":30,"time":1774306790709,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-r","req":{"method":"GET","url":"/api/archive/files?limit=20&page=1","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306790730,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-r","res":{"statusCode":200},"responseTime":20.157400012016296,"msg":"request completed"}
+{"level":30,"time":1774306796548,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-s","req":{"method":"OPTIONS","url":"/api/processes?","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306796549,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-s","res":{"statusCode":204},"responseTime":0.6274999976158142,"msg":"request completed"}
+{"level":30,"time":1774306796549,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-t","req":{"method":"OPTIONS","url":"/api/processes?","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306796549,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-t","res":{"statusCode":204},"responseTime":0.37800002098083496,"msg":"request completed"}
+{"level":30,"time":1774306796570,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-u","req":{"method":"GET","url":"/api/processes?","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306796579,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-u","res":{"statusCode":200},"responseTime":8.839499950408936,"msg":"request completed"}
+{"level":30,"time":1774306796580,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-v","req":{"method":"GET","url":"/api/processes?","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306796588,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-v","res":{"statusCode":200},"responseTime":7.071399986743927,"msg":"request completed"}
+{"level":30,"time":1774306799582,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-w","req":{"method":"OPTIONS","url":"/api/processes/1c6649bf-9f2e-4b1b-bd3d-784c2244bf54","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306799583,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-w","res":{"statusCode":204},"responseTime":0.47530001401901245,"msg":"request completed"}
+{"level":30,"time":1774306799583,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-x","req":{"method":"OPTIONS","url":"/api/processes/1c6649bf-9f2e-4b1b-bd3d-784c2244bf54","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306799584,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-x","res":{"statusCode":204},"responseTime":0.3521000146865845,"msg":"request completed"}
+{"level":30,"time":1774306799591,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-y","req":{"method":"GET","url":"/api/processes/1c6649bf-9f2e-4b1b-bd3d-784c2244bf54","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":55692},"msg":"incoming request"}
+{"level":30,"time":1774306799605,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-y","res":{"statusCode":200},"responseTime":14.807600021362305,"msg":"request completed"}
+{"level":30,"time":1774306799607,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-z","req":{"method":"GET","url":"/api/processes/1c6649bf-9f2e-4b1b-bd3d-784c2244bf54","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":49707},"msg":"incoming request"}
+{"level":30,"time":1774306799616,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-z","res":{"statusCode":200},"responseTime":8.737100005149841,"msg":"request completed"}
+{"level":30,"time":1774307056691,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-10","req":{"method":"OPTIONS","url":"/api/processes/1c6649bf-9f2e-4b1b-bd3d-784c2244bf54","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":58874},"msg":"incoming request"}
+{"level":30,"time":1774307056869,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-10","res":{"statusCode":204},"responseTime":164.8986999988556,"msg":"request completed"}
+{"level":30,"time":1774307056876,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-11","req":{"method":"GET","url":"/api/processes/1c6649bf-9f2e-4b1b-bd3d-784c2244bf54","host":"localhost:3333","remoteAddress":"127.0.0.1","remotePort":58874},"msg":"incoming request"}
+{"level":30,"time":1774307057544,"pid":160112,"hostname":"DESKTOP-00KOFMO","reqId":"req-11","res":{"statusCode":200},"responseTime":667.0730999708176,"msg":"request completed"}

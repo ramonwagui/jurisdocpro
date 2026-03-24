@@ -16,6 +16,7 @@ import { hearingRoutes } from './routes/hearings';
 import { documentRoutes } from './routes/documents';
 import { adminSettingsRoutes } from './routes/adminSettings';
 import { archiveRoutes } from './routes/archive';
+import { publicProcessRoutes } from './routes/publicProcess';
 import { authMiddleware } from './middlewares/auth';
 import { getEnv } from './config/env';
 
@@ -94,6 +95,7 @@ export async function buildApp() {
   await app.register(documentRoutes, { prefix: '/api' });
   await app.register(adminSettingsRoutes, { prefix: '/api' });
   await app.register(archiveRoutes, { prefix: '/api' });
+  await app.register(publicProcessRoutes, { prefix: '/api/public' });
 
   app.get('/health', async () => {
     return { status: 'ok', timestamp: new Date().toISOString() };

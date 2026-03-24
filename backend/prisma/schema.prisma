@@ -59,6 +59,8 @@ model User {
   deadlines    Deadline[]
   documents    Document[]
   archiveFiles ArchiveFile[]
+  processAccessLinks ProcessAccessLink[] @relation("ProcessAccessLinkCreatedBy")
+  clientDocuments ClientDocument[]
 
   @@map("users")
 }
@@ -74,6 +76,7 @@ model Client {
   updatedAt DateTime @updatedAt @map("updated_at")
 
   processes Process[]
+  documents ClientDocument[]
 
   @@map("clients")
 }
@@ -114,8 +117,46 @@ model Process {
   deadlines   Deadline[]
   hearings    Hearing[]
   documents   Document[]
+  accessLink  ProcessAccessLink?
 
   @@map("processes")
+}
+
+model ClientDocument {
+  id         String   @id @default(uuid())
+  nome       String
+  tipo       String?
+  urlArquivo String   @map("url_arquivo")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  clientId   String   @map("client_id")
+  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  uploadedBy String?  @map("uploaded_by")
+  uploader   User?    @relation(fields: [uploadedBy], references: [id])
+
+  @@map("client_documents")
+}
+
+model ProcessAccessLink {
+  id         String    @id @default(uuid())
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  lastAccessAt DateTime? @map("last_access_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  processId  String    @unique @map("process_id")
+  process    Process   @relation(fields: [processId], references: [id], onDelete: Cascade)
+
+  createdBy  String?   @map("created_by")
+  creator    User?     @relation("ProcessAccessLinkCreatedBy", fields: [createdBy], references: [id])
+
+  @@index([expiresAt])
+  @@index([revokedAt])
+  @@map("process_access_links")
 }
 
 model Movement {

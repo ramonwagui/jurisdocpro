@@ -9,6 +9,9 @@ frontend/dist-ssr/
 backend/*.log
 frontend/*.log
 backend/uploads/
+backend/prisma/dev.db
+backend/prisma/dev.db-*
+backend/backups/
 
 # Environment files
 backend/.env

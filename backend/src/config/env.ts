@@ -10,6 +10,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().optional(),
   HOST: z.string().optional(),
   BACKEND_PUBLIC_URL: z.string().url().optional(),
+  FRONTEND_PUBLIC_URL: z.string().url().optional(),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().optional(),
   RATE_LIMIT_TIME_WINDOW_MS: z.coerce.number().int().positive().optional(),
   LOGIN_RATE_LIMIT_MAX: z.coerce.number().int().positive().optional(),
@@ -26,6 +27,7 @@ export interface AppEnv {
   port: number;
   host: string;
   backendPublicUrl: string;
+  frontendPublicUrl: string;
   rateLimitMax: number;
   rateLimitTimeWindowMs: number;
   loginRateLimitMax: number;
@@ -70,6 +72,7 @@ export function getEnv(): AppEnv {
   }
 
   const backendPublicUrl = raw.BACKEND_PUBLIC_URL ?? `http://localhost:${port}`;
+  const frontendPublicUrl = raw.FRONTEND_PUBLIC_URL ?? (nodeEnv === 'production' ? backendPublicUrl : 'http://localhost:5173');
   const rateLimitMax = raw.RATE_LIMIT_MAX ?? 100;
   const rateLimitTimeWindowMs = raw.RATE_LIMIT_TIME_WINDOW_MS ?? 60000;
   const loginRateLimitMax = raw.LOGIN_RATE_LIMIT_MAX ?? 5;
@@ -85,6 +88,7 @@ export function getEnv(): AppEnv {
     port,
     host,
     backendPublicUrl,
+    frontendPublicUrl,
     rateLimitMax,
     rateLimitTimeWindowMs,
     loginRateLimitMax,

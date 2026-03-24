@@ -23,6 +23,54 @@
   border-radius: 12px;
 }
 
+.detail-info {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 0.8rem;
+}
+
+.access-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.access-link-status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.access-link-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.access-link-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.access-link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.access-link-input {
+  width: 100%;
+  border: 1px solid #cfdff1;
+  border-radius: 10px;
+  background: #f9fcff;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -150,6 +198,7 @@
   padding: 0.58rem 0.85rem;
 }
 
+.entry-form,
 .document-form {
   border: 1px solid #d5e4f3;
   border-radius: 11px;
@@ -158,6 +207,7 @@
   margin-bottom: 0.75rem;
 }
 
+.entry-form .form-row,
 .document-form .form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -165,15 +215,22 @@
   margin-bottom: 0.7rem;
 }
 
+.entry-form .form-group,
 .document-form .form-group {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
+.entry-form .form-group label,
 .document-form .form-group label {
   font-size: 0.82rem;
   font-weight: 600;
+}
+
+.entry-form .form-group textarea {
+  resize: vertical;
+  min-height: 96px;
 }
 
 .form-hint,
@@ -188,10 +245,15 @@
 }
 
 @media (max-width: 860px) {
+  .detail-info {
+    grid-template-columns: 1fr;
+  }
+
   .movement-item {
     grid-template-columns: 1fr;
   }
 
+  .entry-form .form-row,
   .document-form .form-row {
     grid-template-columns: 1fr;
   }

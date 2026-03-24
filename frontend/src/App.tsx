@@ -11,9 +11,11 @@ import { ProcessDetail } from './pages/ProcessDetail';
 import { ArchiveFiles } from './pages/ArchiveFiles';
 import { Clients } from './pages/Clients';
 import { ClientForm } from './pages/ClientForm';
+import { ClientDetail } from './pages/ClientDetail';
 import { UsersPage } from './pages/Users';
 import { UserForm } from './pages/UserForm';
 import { AdminSettings } from './pages/AdminSettings';
+import { PublicProcessPortal } from './pages/PublicProcessPortal';
 
 function App() {
   return (
@@ -21,6 +23,7 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/consulta/:token" element={<PublicProcessPortal />} />
 
           <Route element={<PrivateRoute />}>
             <Route element={<Layout />}>
@@ -32,6 +35,7 @@ function App() {
               <Route path="/archive" element={<ArchiveFiles />} />
               <Route path="/clients" element={<Clients />} />
               <Route path="/clients/new" element={<ClientForm />} />
+              <Route path="/clients/:id" element={<ClientDetail />} />
               <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>
                 <Route path="/users" element={<UsersPage />} />
                 <Route path="/users/new" element={<UserForm />} />
